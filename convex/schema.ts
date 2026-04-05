@@ -12,3 +12,5 @@ export default defineSchema({
     }).index("by_clerkId", ["clerkId"]),
 });
 
+
+
