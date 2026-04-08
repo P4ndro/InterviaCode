@@ -3,7 +3,9 @@ import { Geist, Geist_Mono } from "next/font/google";
 import { ClerkProvider } from "@clerk/nextjs";
 import "./globals.css";
 import ConvexClerkProvider from "@/components/ui/providers/ConvexClerkProvider";
+import ThemeProvider from "@/components/ui/providers/ThemeProvider";
 import { UserSync } from "@/components/UserSync";
+import Navbar from "@/components/Navbar";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -27,14 +29,21 @@ export default function RootLayout({
 }>) {
   return (
     <html
-      lang="en"
+      lang="en" suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
       <body className="flex min-h-full flex-col">
         <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY!}>
           <ConvexClerkProvider>
-            <UserSync />
-            {children}
+            <ThemeProvider>
+              <UserSync />
+              
+              <div className="main-h-screen">
+                <Navbar/>
+                <main className="px-4 sm:px-6 lg:px-8 flex-1">{children}</main>
+              
+              </div>
+            </ThemeProvider>
           </ConvexClerkProvider>
         </ClerkProvider>
       </body>
