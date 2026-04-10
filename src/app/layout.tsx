@@ -1,6 +1,6 @@
 import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
-import { ClerkProvider } from "@clerk/nextjs";
+import { ClerkProvider, RedirectToSignIn, Show } from "@clerk/nextjs";
 import "./globals.css";
 import ConvexClerkProvider from "@/components/ui/providers/ConvexClerkProvider";
 import ThemeProvider from "@/components/ui/providers/ThemeProvider";
@@ -41,6 +41,9 @@ export default function RootLayout({
               <div className="main-h-screen">
                 <Navbar/>
                 <main className="px-4 sm:px-6 lg:px-8 flex-1">{children}</main>
+                <Show when="signed-out">
+                  <RedirectToSignIn />
+                </Show>
               
               </div>
             </ThemeProvider>

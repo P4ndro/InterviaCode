@@ -1,13 +1,17 @@
-import {  SignInButton, UserButton } from '@clerk/nextjs' 
+import { Show, SignInButton, UserButton } from '@clerk/nextjs' 
 import { Button } from '@/components/ui/button'
 
 export default async function Home() {
   return (
     <div className = "m-10">
-      <SignInButton>
-        <Button>Sign In</Button>
-      </SignInButton>
-      <UserButton />
+      <Show when="signed-out">
+        <SignInButton>
+          <Button>Sign In</Button>
+        </SignInButton>
+      </Show>
+      <Show when="signed-in">
+        <UserButton />
+      </Show>
       
     </div>
   )

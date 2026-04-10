@@ -8,7 +8,7 @@ export default defineSchema({
         name: v.string(),
         email: v.string(),
         image: v.optional(v.string()),
-        role:v.union(v.literal("candidate"), v.literal("recruiter")),//candidate or recruiter
+        role:v.union(v.literal("candidate"), v.literal("interviewer")),//candidate or interviewer
     }).index("by_clerkId", ["clerkId"]),
 
 
