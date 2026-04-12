@@ -6,11 +6,8 @@ import { cn } from "@/lib/utils"
 
 export type LoaderUIProps = {
   className?: string
-  /** Announced to screen readers */
   label?: string
-  /** Center in the full viewport (e.g. app shell while Stream client initializes) */
   fullScreen?: boolean
-  /** Spinner size */
   size?: "sm" | "md" | "lg"
 }
 
