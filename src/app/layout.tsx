@@ -33,25 +33,27 @@ export default function RootLayout({
       lang="en" suppressHydrationWarning
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
     >
-      <body className="flex min-h-full flex-col">
-        <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY!}>
-          <ConvexClerkProvider>
-            
-            <ThemeProvider>
-              <UserSync />
-              
-              <div className="main-h-screen">
-                <Navbar/>
-                <main className="px-4 sm:px-6 lg:px-8 flex-1">{children}</main>
-                <Show when="signed-out">
-                  <RedirectToSignIn />
-                </Show>
-              
-              </div>
-            </ThemeProvider>
-            <Toaster />
-          </ConvexClerkProvider>
-        </ClerkProvider>
+      <body className="flex min-h-dvh flex-col">
+        <div className="flex min-h-0 min-w-0 flex-1 flex-col">
+          <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY!}>
+            <ConvexClerkProvider>
+              <ThemeProvider>
+                <UserSync />
+
+                <div className="flex min-h-0 flex-1 flex-col">
+                  <Navbar />
+                  <main className="flex min-h-0 min-w-0 flex-1 flex-col px-4 sm:px-6 lg:px-8">
+                    {children}
+                  </main>
+                  <Show when="signed-out">
+                    <RedirectToSignIn />
+                  </Show>
+                </div>
+              </ThemeProvider>
+              <Toaster />
+            </ConvexClerkProvider>
+          </ClerkProvider>
+        </div>
       </body>
     </html>
   );
