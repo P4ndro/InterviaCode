@@ -1,6 +1,7 @@
 "use client"
 
 import { useState } from "react"
+import useMeetingActions from "@/hooks/userMeetingActions"
 
 import { Button } from "@/components/ui/button"
 import { Dialog, DialogContent, DialogHeader, DialogTitle } from "@/components/ui/dialog"
@@ -21,25 +22,20 @@ export default function MeetingModal({
 }: MeetingModalProps) {
   const [meetingUrl, setMeetingUrl] = useState("")
 
-  const createMeeting = () => {
-    // TODO: follow your video
-  }
+  const { createInstantMeeting, joinMeeting } = useMeetingActions();
 
-  const joinMeeting = (meetingId: string) => {
-    void meetingId
-    // TODO: follow your video
-  }
 
   const handleStart = () => {
     if (isJoinMeeting) {
+      //get the meeting id from the url
       const meetingId = meetingUrl.split("/").pop()
       if (meetingId) joinMeeting(meetingId)
     } else {
-      createMeeting()
+      createInstantMeeting()
     }
 
-    setMeetingUrl("")
-    onClose()
+    setMeetingUrl("");
+    onClose();
   }
 
   return (

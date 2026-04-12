@@ -6,6 +6,7 @@ import ConvexClerkProvider from "@/components/ui/providers/ConvexClerkProvider";
 import ThemeProvider from "@/components/ui/providers/ThemeProvider";
 import { UserSync } from "@/components/UserSync";
 import Navbar from "@/components/Navbar";
+import { Toaster } from "react-hot-toast";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -35,6 +36,7 @@ export default function RootLayout({
       <body className="flex min-h-full flex-col">
         <ClerkProvider publishableKey={process.env.NEXT_PUBLIC_CLERK_PUBLISHABLE_KEY!}>
           <ConvexClerkProvider>
+            
             <ThemeProvider>
               <UserSync />
               
@@ -47,6 +49,7 @@ export default function RootLayout({
               
               </div>
             </ThemeProvider>
+            <Toaster />
           </ConvexClerkProvider>
         </ClerkProvider>
       </body>

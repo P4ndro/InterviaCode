@@ -53,7 +53,9 @@ export async function getStreamToken(): Promise<string> {
     process.env.STREAM_SECRET_KEY ?? process.env.STREAM_SECRET;
 
   if (!apiKey || !secret) {
-    throw new Error("NEXT_PUBLIC_STREAM_API_KEY or STREAM_SECRET_KEY is missing");
+    throw new Error(
+      "Stream is not configured. Add to .env.local: NEXT_PUBLIC_STREAM_API_KEY and STREAM_SECRET_KEY (or STREAM_SECRET). Get them from the GetStream dashboard."
+    );
   }
 
   return signStreamUserToken(user.id, apiKey, secret);
