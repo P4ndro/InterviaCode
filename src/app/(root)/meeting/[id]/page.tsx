@@ -5,7 +5,7 @@ import { MeetingRoom } from "@/components/ui/MeetingRoom";
 import { MeetingSetup } from "@/components/ui/MeetingSetup"; 
 import useGetCallById from "@/hooks/useGetCallById";
 import { useUser } from "@clerk/nextjs";
-import { StreamCall, StreamTheme } from "@stream-io/video-react-sdk";
+import { StreamCall, StreamTheme } from "@stream-io/video-react-sdk"
 import { useParams } from "next/navigation";
 import { useState } from "react";
 
@@ -27,15 +27,19 @@ function MeetingPage() {
   }
 
   return (
-    <StreamCall call={call}>
-      <StreamTheme>
-        {!isSetupComplete ? (
-          <MeetingSetup onSetupComplete={() => setIsSetupComplete(true)} />
-        ) : (
-          <MeetingRoom />
-        )}
-      </StreamTheme>
-    </StreamCall>
-  );
+    <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col">
+      <StreamCall call={call}>
+        <div className="flex h-full min-h-0 min-w-0 flex-1 flex-col">
+          {!isSetupComplete ? (
+            <StreamTheme>
+              <MeetingSetup onSetupComplete={() => setIsSetupComplete(true)} />
+            </StreamTheme>
+          ) : (
+            <MeetingRoom />
+          )}
+        </div>
+      </StreamCall>
+    </div>
+  )
 }
 export default MeetingPage;
