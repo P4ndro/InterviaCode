@@ -5,7 +5,7 @@ import { useState } from "react"
 import { cn } from "@/lib/utils"
 import { QUICK_ACTIONS } from "@/constants"
 import type { QuickActionType } from "@/constants"
-import { JoinInterviewDialog, NewCallDialog } from "@/components/QuickMeetingDialogs"
+import MeetingModal from "@/components/MeetingModal"
 
 function quickActionIconClass(color: QuickActionType["color"]): string {
   switch (color) {
@@ -79,7 +79,12 @@ export function ActionCard({ action }: { action: QuickActionType }) {
         >
           <ActionCardBody action={action} />
         </button>
-        <NewCallDialog open={newCallOpen} onOpenChange={setNewCallOpen} />
+        <MeetingModal
+          isOpen={newCallOpen}
+          onClose={() => setNewCallOpen(false)}
+          title="Start a new meeting?"
+          isJoinMeeting={false}
+        />
       </>
     )
   }
@@ -94,7 +99,12 @@ export function ActionCard({ action }: { action: QuickActionType }) {
         >
           <ActionCardBody action={action} />
         </button>
-        <JoinInterviewDialog open={joinOpen} onOpenChange={setJoinOpen} />
+        <MeetingModal
+          isOpen={joinOpen}
+          onClose={() => setJoinOpen(false)}
+          title="Join interview"
+          isJoinMeeting={true}
+        />
       </>
     )
   }
