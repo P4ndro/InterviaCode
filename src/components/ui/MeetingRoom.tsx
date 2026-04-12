@@ -5,6 +5,7 @@ import {
   CallControls,
   CallParticipantsList,
   PaginatedGridLayout,
+  RecordingInProgressNotification,
   SpeakerLayout,
   StreamTheme,
   useCallStateHooks,
@@ -70,8 +71,8 @@ export function MeetingRoom() {
         >
           {/* Video: stay in document flow so the panel gets real height (absolute alone can collapse). */}
           <ResizablePanel
-            defaultSize="65%"
-            minSize="38%"
+            defaultSize="58%"
+            minSize="35%"
             maxSize="85%"
             className="flex min-h-[min(45dvh,380px)] min-w-0 flex-col"
           >
@@ -81,6 +82,7 @@ export function MeetingRoom() {
                 "dark:bg-zinc-950/95 dark:ring-white/10"
               )}
             >
+              <RecordingInProgressNotification />
               <div className="flex min-h-0 min-w-0 flex-1 flex-col bg-black/40">
                 {layout === "grid" ? (
                   <PaginatedGridLayout />
@@ -169,9 +171,9 @@ export function MeetingRoom() {
           />
 
           <ResizablePanel
-            defaultSize="35%"
+            defaultSize="42%"
             minSize="15%"
-            maxSize="62%"
+            maxSize="65%"
             className="min-h-0 min-w-0"
           >
             <div className="h-full min-h-0 min-w-0 overflow-hidden">
